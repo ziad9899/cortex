@@ -1,0 +1,4 @@
+/* Cortex — Arabic permission strings */
+"CFBundleDisplayName" = "Cortex";
+"NSMicrophoneUsageDescription" = "Cortex يستمع لك ليحوّل صوتك إلى نص — يبقى كل شيء على هذا الجهاز.";
+"NSSpeechRecognitionUsageDescription" = "التعرّف على الكلام لتحويل ما تقوله إلى ملاحظة — محلي بالكامل.";

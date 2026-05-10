@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local icon-generation toolchain (sharp + node) — keep source, ignore deps
+tools/node_modules/
+tools/package-lock.json

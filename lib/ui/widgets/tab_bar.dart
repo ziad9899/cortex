@@ -75,15 +75,38 @@ class _TabIcon extends StatelessWidget {
   final bool active;
   final VoidCallback onTap;
 
+  /// Bilingual accessibility label for each tab — VoiceOver / TalkBack reads
+  /// these instead of guessing from the painted glyph.
+  String _label(BuildContext context) {
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    switch (kind) {
+      case 'home':    return isArabic ? 'الرئيسية' : 'Home';
+      case 'pulse':   return isArabic ? 'الملخّص' : 'Summary';
+      case 'search':  return isArabic ? 'البحث' : 'Search';
+      case 'person':  return isArabic ? 'الملف الشخصي' : 'Profile';
+    }
+    return kind;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = active ? Colors.white.withValues(alpha: 0.96) : Colors.white.withValues(alpha: 0.32);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: CustomPaint(size: const Size(22, 22), painter: _TabIconPainter(kind, c)),
+    return Semantics(
+      label: _label(context),
+      button: true,
+      selected: active,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: ExcludeSemantics(
+            child: CustomPaint(
+              size: const Size(22, 22),
+              painter: _TabIconPainter(kind, c),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -159,7 +182,11 @@ class _AddButtonState extends State<_AddButton> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final isArabic = Directionality.of(context) == TextDirection.rtl;
+    return Semantics(
+      label: isArabic ? 'أضف فكرة جديدة' : 'Add a new note',
+      button: true,
+      child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) => setState(() => _pressed = true),
       onTapUp: (_) => setState(() => _pressed = false),
@@ -185,6 +212,7 @@ class _AddButtonState extends State<_AddButton> {
           ),
           child: CustomPaint(painter: _PlusPainter()),
         ),
+      ),
       ),
     );
   }

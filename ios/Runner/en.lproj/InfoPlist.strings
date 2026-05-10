@@ -1,0 +1,4 @@
+/* Cortex — English permission strings */
+"CFBundleDisplayName" = "Cortex";
+"NSMicrophoneUsageDescription" = "Cortex listens to turn your voice into text — everything stays on this device.";
+"NSSpeechRecognitionUsageDescription" = "Speech recognition transforms what you say into a note — fully local.";
