@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <!--
+    Stylised Cortex monogram: a serif "C" with a curled head and a tapering
+    tail. Drawn in two paths so the inner negative space stays crisp at any
+    raster size.
+  -->
+  <path fill="#FFFFFF" d="
+    M 348 116
+    C 268 96, 174 132, 138 224
+    C 96 332, 158 432, 268 432
+    C 332 432, 388 408, 416 360
+    L 412 354
+    C 380 380, 332 392, 290 384
+    C 218 372, 178 312, 178 244
+    C 178 184, 220 138, 274 132
+    C 312 128, 344 144, 364 174
+    L 372 168
+    C 376 152, 366 122, 348 116
+    Z"/>
+  <!-- Small accent dot — echoes the breathing dot used inside the app. -->
+  <circle cx="384" cy="172" r="14" fill="#FFFFFF"/>
+</svg>
